@@ -1,4 +1,4 @@
-## Installation:
+## Installation
 **Godot will print several errors upon importing the plugin and is expected!** GoLogger simply requires an autoload, which isn't added until the plugin is enabled.
 
 * **Importing the plugin:** Only import the "addons" into your project's root directory. The folder structure should look like `res://addons/GoLogger`.
@@ -8,7 +8,7 @@
 ![enable_plugin](https://github.com/user-attachments/assets/6d201a57-638d-48a6-a9c0-fc8719beff37)
 
 
-## Setup:
+## Setup
 Installing the plugin will set you up with the logging framework automatically. The default settings will create folders in your `user://` for two categories(`game` and `player`) you can create entries for directly. The plugin will overwrite the oldest entries when it hits the default limit which can all be changed in the dock panel. 
 
 Once installed, you only need to create log entries in your code(See [creating log entries](https://github.com/Burloe/GoLogger/wiki/Getting-Started#creating-log-entries-with-data)) in order to actually record game events as they occur in your game.
