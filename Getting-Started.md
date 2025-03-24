@@ -12,7 +12,7 @@ GoLogger will create directories for each category in the dock's "category" tab.
 *Notes:*
 * *Locked categories are deleted when using the Reset button. The lock button just disables the text field, apply and delete buttons.*
 * *Folders for categories created by the plugin aren't deleted when you delete a category in the dock. This is to prevent accidental deletion of log files. It's best to open the directory using the "Open" button and manually delete the corresponding folder of any deleted category.*
-!*
+!*<br><br>
 
 
 ## **Example usage of the main functions:**<br>
