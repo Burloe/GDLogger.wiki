@@ -8,7 +8,7 @@
 ![enable_plugin](https://github.com/user-attachments/assets/6d201a57-638d-48a6-a9c0-fc8719beff37)
 
 
-### Setup:
+## Setup:
 Installing the plugin will set you up with the logging framework automatically. The default settings will create folders in your `user://` for two categories(`game` and `player`) you can create entries for directly. The plugin will overwrite the oldest entries when it hits the default limit which can all be changed in the dock panel. The only thing needed is for you to create log entries in your code 
 
 _It’s recommended to add `Log.stop_session()` before calling `get_tree().quit()` to help differentiate between normal exits, crashes, or forced closures, since the log file will end with a "Stopped session" entry._
