@@ -15,7 +15,7 @@ GoLogger will create directories for each category in the dock's "category" tab.
 !*
 
 
-### **Example usage of the main functions:**<br>
+## **Example usage of the main functions:**<br>
 Concatenating data and strings can be done though many ways, and creating strings for log entries are no different. Use your preferred method, but below are some examples of how to use the main methods of this framework.
 ```gdscript
 # General use, simply starts the session. Hotkey:  Ctrl + Shift + O
