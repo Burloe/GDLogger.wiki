@@ -1,12 +1,14 @@
 ## File count limit
 Despite .log files taking minimal storage space, generating an endless amount of files is never a good idea. Therefore, GoLogger has an adjustable `file count limit` setting that limits the number of .log files allowed in the category folders. By default, this limit is set to 10 and will overwrite the log file with the oldest date- and timestamp. Moving a .log file out of the folder saves it from this overwrite action.<br>
-*It's possible to turn this off by setting the value to 0 but it is **NOT recommended**!*<br><br><br>
+![image](https://github.com/user-attachments/assets/80704071-b215-4473-bfd6-15ee4f171fe1)<br>
+*It's possible to turn this off by setting the value to 0 but it is **NOT recommended**!*<br><br>
 
 
 ## Managing .log file size
-A potential pitfall to consider when logging large/growing data is how Godot's `FileAccess` API handles file writing. The `FileAccess.WRITE` mode truncates(deletes) the file's content, meaning we can't simply append new entries to a file. The plugin first reads the file and stores each entry in an array which are then re-entered sequentially before appending a new entry. **This process can cause performance issues as the entry count grows, thereby creating larger arrays that are prone to performance issues**. 
+A potential pitfall to consider when logging large/growing data is how Godot's `FileAccess` API handles file writing. The `FileAccess.WRITE` mode truncates(deletes) the file's content, meaning we can't simply append new entries to a file. The plugin first reads the file and stores each entry in an array which are then re-entered sequentially before appending a new entry. **This process can cause performance issues as the entry count grows, thereby creating larger arrays**. 
 
-It is therefore vital to put limitations in place, which GoLogger offers a couple of options. In the settings tab of the dock, you can find `Limit Method`, each method has its own `Action` to determine the action taken once the condition of the method is fullfilled.<br><br>
+It is therefore vital to put limitations in place, which GoLogger offers a couple of options. In the settings tab of the dock, you can find `Limit Method`, each method has its own `Action` to determine the action taken once the condition of the method is fullfilled.<br><br>![image](https://github.com/user-attachments/assets/392107b1-9b1c-4e0b-a44c-d492c0df35b7)
+<br><br>
 
 #### Entry Count Limit(recommended)
 As the name suggests, the number of entries are counted and is used together with the settings `Entry Count Action` and `entry cap`. The `Entry Count Action` is triggered once the entry count exceeds the set `entry cap`. Actions available for this method:<br>
