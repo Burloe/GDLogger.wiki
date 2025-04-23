@@ -1,4 +1,4 @@
-### **Creating log entries with data**<br>
+## **Creating log entries with data**<br>
 **Simply installing GoLogger will not log any entries or data**. This plugin is a framework for you to define your own log entries in your code as you develop your project. Entries are simple strings, meaning any data that can be converted to a string by using `str(data)` can be added to an entry.<br>
 
 When creating a log entry, you only need to create a string and concatenate any data you need. The only need to be mindful of specifying the `category_index` which depends on the categories you use. If you for example want to log the current time in your game and the players current position in two separate entries when you've loaded your game(also assuming you have the default categories). See the `Example Usage of the main functions` paragraph for real world examples of how entries can be made.<br><br>
@@ -42,7 +42,7 @@ Log.stop_session()
 ```
 *The index of every category is shown in the "Categories" tab of the dock at the top left of each category.* <br>
 
-# Saving separate copies of the active session:
+## Saving separate copies of the active session:
 In addition to `start_session()` and `stop_session()`, you can also use `save_copy(_name: String)` so you can save a separate log file without the need of stopping and restarting a new session. The idea behind this feature is to be able to save a copy of the current session in case something happens that you want to save in a separate log file that isn't deleted automatically. These files are saved with the name you pass in, followed by a date and timestamp. These files are stored in a subfolder of your normal .log files, and as such. They're excluded from being automatically deleted/overwritten by any log management feature.
 
 When you save a copy, all categories you've setup will save a snapshot of the active session in their sub folders located in `user://GoLogger/*Your_Category*/saved_logs`. All of them have the same name and timestamp across all categories for easy identification.
