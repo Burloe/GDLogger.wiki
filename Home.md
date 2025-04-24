@@ -35,5 +35,5 @@ This framework sets up all the logging background systems but it doesn't create 
 Categories can be used to divide entries up into different files. This helps to make the logs easier to parse and also doesn't fill logs with tons of entries from several systems in a matter of seconds. You can create, rename and delete categories in the dock panel. Take note of the integer in the top left corner of each category, as this integer is used when you create your entries to log the entry into the desired category. `Log.entry(entry_string: String, category_index: int)`.
 
 
-## Contributor
+## Contribute to the plugin
 Pull requests and feature requests are welcome. Please report bugs and issues as well. If you simply don't like the look or user experience in any way, feedback is very helpful and you can open up a discussion here on Github. 
