@@ -6,13 +6,12 @@ When creating a log entry, you only need to create a string and concatenate any 
 
 
 ## Managing log categories
-GoLogger will create directories for each category in the dock's "category" tab. By default, a "game" and a "player" category is added for you but you can add, remove or rename them to fit your needs. The top-left number of each category is the `category_index` which you use whenever you create log entries in your code. When your project runs, folders are created with the name of each category within the `base_directory` and ones a session is started. A .log file is created for each category and is stored in the category's folder.<br><br>
-![GoLoggerCategoryDock](https://github.com/user-attachments/assets/f4346da0-a9b5-4b00-83ba-147bcfdd3481)
+GoLogger will create directories for each category in the dock's "category" tab. By default, a "game" and a "player" category is added for you but you can add, remove or rename them to fit your needs. The `category_index` is used to define which category an entry is logged into. When you run your project, folders are created with the name of each category within the `base_directory` and ones a session is started, .log file is created for each category. You can also reorder categories by their index.<br><br>
+![437355412-5ca86c2b-326b-4897-b954-1df829f986ca](https://github.com/user-attachments/assets/db88ba43-0718-403c-87cc-e3a59aa75ffe)
 
 *Notes:*
-* *Locked categories are deleted when using the Reset button. The lock button just disables the text field, apply and delete buttons.*
-* *Folders for categories created by the plugin aren't deleted when you delete a category in the dock. This is to prevent accidental deletion of log files. It's best to open the directory using the "Open" button and manually delete the corresponding folder of any deleted category.*
-!*<br><br>
+* *The Lock button disables the name LineEdit, apply and delete buttons but are still deleted when using the Clear button.*
+* *Any category folder created in `base_directory` will never be deleted by the plugin to prevent accidental data deletion. When you delete a log category, it's good practice to manually delete category folders.*<br><br>
 
 
 ## **Example usage of the main functions:**<br>
