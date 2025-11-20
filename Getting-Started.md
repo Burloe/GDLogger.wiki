@@ -1,17 +1,12 @@
 ## **Creating log entries with data**<br>
-**Simply installing GoLogger will not log any entries or data**. This plugin is a framework for you to define your own log entries in your code as you develop your project. Entries are simple strings, meaning any data that can be converted to a string by using `str(data)` can be added to an entry.<br>
-
-When creating a log entry, you only need to create a string and concatenate any data you need. The only need to be mindful of specifying the `category_index` which depends on the categories you use. If you for example want to log the current time in your game and the players current position in two separate entries when you've loaded your game(also assuming you have the default categories). See the `Example Usage of the main functions` paragraph for real world examples of how entries can be made.<br><br>
-*Without defining a `category_index` when creating log entries(i.e. `Log.entry("This is a log entry.")`). Entries are logged into the category with the index 0.*<br><br>
+**Simply installing GoLogger will not log any entries or data**. This plugin is a framework for you to define your own log entries in your code as you develop your project. Entries are simple strings, meaning any data that can be converted to a string by using `str(data)` can be added to an entry. When creating a log entry, you only need to create a string and concatenate any data you need/want. <br><br>
 
 
 ## Managing log categories
-GoLogger will create directories for each category in the dock's "category" tab. By default, a "game" and a "player" category is added for you but you can add, remove or rename them to fit your needs. The `category_index` is used to define which category an entry is logged into. When you run your project, folders are created with the name of each category within the `base_directory` and ones a session is started, .log file is created for each category. You can also reorder categories by their index.<br><br>
+GoLogger will create directories for each category in the dock's "category" tab. By default, a "game" category is added for you but you can add, remove or rename them to fit your needs. When you run your project, folders are created with the name of each category within the `base_directory` and ones a session is started, .log file is created for each category. You can also reorder categories by their index.<br><br>
 ![437355412-5ca86c2b-326b-4897-b954-1df829f986ca](https://github.com/user-attachments/assets/db88ba43-0718-403c-87cc-e3a59aa75ffe)
 
-*Notes:*
-* *The Lock button disables the name LineEdit, apply and delete buttons but are still deleted when using the Clear button.*
-* *Any category folder created in `base_directory` will never be deleted by the plugin to prevent accidental data deletion. When you delete a log category, it's good practice to manually delete category folders.*<br><br>
+*Note that category folders are **not** deleted from the directory when deleting a log category in the dock to prevent accidental data data loss. When you delete a log category, it's good practice to manually delete category folders.*<br><br>
 
 
 ## **Example usage of the main functions:**<br>
@@ -23,14 +18,13 @@ Log.start_session()
 await Log.start_session(1.2)
 
 # No category_index defined > defaults to category 0("game" category by default).
-Log.entry(str("Current game time: ", time_of_day))
+Log.entry(str("Current game time: ", game_time), "game")
 # Resulting entry : [19:17:27] Current game time: 16.30
 
 # Logs into category 1("player" category by default). 3 ways to format the same string.
-Log.entry("Current Player health: " + str(current_health) + "/" + str(max_health), 1)
-Log.entry(str("Current Player health: ", current_health, "/", max_health), 1)
-Log.entry(str("Current Player health: %s/%s" % current_health, max_health), 1)
-# Resulting entry: [19:17:27] Current Player health: 74/100
+func _on_player_damage_taken(damage: float) -> void:
+Log.entry("Player took " + str(damage) + " damage - " + str(current_health) + "/" + str(max_health), "player")
+# Resulting entry: [19:17:27] Player took 28.0 damage - 74/100
 
 # Copy session anytime the "player_death" signal is emitted. Hotkey:  Ctrl + Shift + U
 func _on_player_death() -> void:
